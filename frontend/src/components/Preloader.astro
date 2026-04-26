@@ -1,0 +1,79 @@
+---
+
+---
+
+<div id="preloader" class="preloader">
+  <div class="logo">Amirah</div>
+</div>
+
+<script>
+  const start = Date.now();
+
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+
+    const elapsed = Date.now() - start;
+    const delay = Math.max(0, 700 - elapsed);
+
+    setTimeout(() => {
+      preloader.classList.add('hide');
+
+      document.body.classList.add('loaded');
+
+      setTimeout(() => {
+        preloader.remove();
+      }, 600);
+    }, delay);
+  });
+</script>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: opacity 0.1s ease, visibility 0.1s;
+  }
+
+  .preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    letter-spacing: 0.2em;
+    color: #111;
+
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 0.4;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+
+  body {
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity 0.4s ease, filter 0.4s ease;
+  }
+
+  body.loaded {
+    opacity: 1;
+    filter: blur(0);
+  }
+</style>

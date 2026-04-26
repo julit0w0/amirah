@@ -1,0 +1,189 @@
+---
+import '../../styles/global.css';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/autoplay';
+
+const WA_LINK = "https://api.whatsapp.com/send?phone=5493764848683";
+---
+
+
+<section class="py-16 bg-primary/5 mashrabiya-pattern overflow-hidden" id="servicios">
+    <div class="max-w-7xl mx-auto px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16">
+            <div class="text-center md:text-left mb-8 md:mb-0">
+                <span class="text-secondary font-medium tracking-[0.3em] uppercase text-xs mb-4 block">Experiencia Amirah</span>
+                <h2 class="font-thin text-4xl md:text-4xl text-primary">Nuestros Servicios</h2>
+            </div>
+                <a class="text-primary font-bold border-b border-secondary pb-1 hover:text-secondary transition-colors" href="#">Ver todos los tratamientos</a>
+            </div>
+
+<div class="servicesSwiper">
+            <div class="swiper overflow-hidden pb-8 " id="services-slider">
+<div class="swiper-wrapper">
+<!-- Facial Card -->
+<div class="swiper-slide relative snap-start ">
+<div class="bg-white overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-xl transition-all h-full flex flex-col">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Facial" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="/faciales.png"/>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<h3 class="font-headline text-2xl text-primary mb-4">Faciales</h3>
+<p class="text-on-surface-variant text-sm font-light mb-6 leading-relaxed">Protocolos personalizados de higiene profunda, peeling y regeneración celular para una piel radiante.</p>
+<div class="mt-auto flex justify-between items-center pt-6 border-t border-slate-100">
+
+<button class="bg-secondary text-on-secondary px-6 py-2  font-bold text-sm hover:bg-opacity-90 transition-all uppercase tracking-tight">Ver más</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Manicura Card -->
+<div class="snap-start swiper-slide relative">
+<div class="bg-white  overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-xl transition-all h-full flex flex-col">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Manicura" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="/manicura.png"/>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<h3 class="font-headline text-2xl text-primary mb-4">Manicura</h3>
+<p class="text-on-surface-variant text-sm font-light mb-6 leading-relaxed">Cuidado experto de manos: esmaltado semipermanente, kapping y técnica rusa con productos premium.</p>
+<div class="mt-auto flex justify-between items-center pt-6 border-t border-slate-100">
+
+<button class="bg-secondary text-on-secondary px-6 py-2 font-bold text-sm hover:bg-opacity-90 transition-all uppercase tracking-tight">Ver más</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Masajes Card -->
+<div class=" snap-start swiper-slide relative">
+<div class="bg-white overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-xl transition-all h-full flex flex-col">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Masajes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="/masajes.png"/>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<h3 class="font-headline text-2xl text-primary mb-4">Masajes</h3>
+<p class="text-on-surface-variant text-sm font-light mb-6 leading-relaxed">Masajes terapéuticos diseñados para brindar una experiencia relajante, desconectar y revitalizar el cuerpo.</p>
+<div class="mt-auto flex justify-between items-center pt-6 border-t border-slate-100">
+
+<button class="bg-secondary text-on-secondary px-6 py-2  font-bold text-sm hover:bg-opacity-90 transition-all uppercase tracking-tight">Ver más</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Cejas y Pestañas Card -->
+<div class=" snap-start swiper-slide relative">
+<div class="bg-white overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-xl transition-all h-full flex flex-col">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Masajes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="/masajes.png"/>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<h3 class="font-headline text-2xl text-primary mb-4">Cejas y Pestañas</h3>
+<p class="text-on-surface-variant text-sm font-light mb-6 leading-relaxed">Diseño y cuidado profesional de cejas y pestañas para resaltar tu belleza natural.</p>
+<div class="mt-auto flex justify-between items-center pt-6 border-t border-slate-100">
+
+<button class="bg-secondary text-on-secondary px-6 py-2  font-bold text-sm hover:bg-opacity-90 transition-all uppercase tracking-tight">Ver más</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- pedicura Card -->
+<div class="snap-start swiper-slide relative">
+<div class="bg-white overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-xl transition-all h-full flex flex-col">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="pedicura" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="/pedicura.png"/>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<h3 class="font-headline text-2xl text-primary mb-4">Pedicura</h3>
+<p class="text-on-surface-variant text-sm font-light mb-6 leading-relaxed">Cuidado experto de pies: esmaltado semipermanente, kapping y técnica rusa con productos premium.</p>
+<div class="mt-auto flex justify-between items-center pt-6 border-t border-slate-100">
+
+<button class="bg-secondary text-on-secondary px-6 py-2  font-bold text-sm hover:bg-opacity-90 transition-all uppercase tracking-tight">Ver más</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Solarium Card -->
+<div class=" snap-start swiper-slide relative">
+<div class="bg-white  overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-xl transition-all h-full flex flex-col">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Solarium" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="/solarium.png"/>
+</div>
+<div class="p-8 flex-grow flex flex-col">
+<h3 class="font-headline text-2xl text-primary mb-4">Solarium</h3>
+<p class="text-on-surface-variant text-sm font-light mb-6 leading-relaxed">Bronceado seguro con tecnología UV y cabinas de colágeno para un tono dorado y piel cuidada.</p>
+<div class="mt-auto flex justify-between items-center pt-6 border-t border-slate-100">
+
+<button class="bg-secondary text-on-secondary px-6 py-2  font-bold text-sm hover:bg-opacity-90 transition-all uppercase tracking-tight">Ver más</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-12">
+    <div class="flex gap-4 justify-center">
+                    <button class="w-12 h-12 flex items-center custom-prev  justify-center  text-primary hover:bg-primary hover:text-white transition-all">
+                    <span class="material-symbols-outlined ">west</span>
+                    </button>
+                    <button class="w-12 h-12 flex items-center custom-next  justify-center  text-primary hover:bg-primary hover:text-white transition-all" >
+                    <span class="material-symbols-outlined">east</span>
+                    </button>
+    </div>
+</div>
+</div>
+</div>
+
+</section>
+
+<script>
+  import Swiper from "swiper";
+  import { Navigation, Pagination, Autoplay } from "swiper/modules";
+
+  const root = document.querySelector('#services-slider').closest('.servicesSwiper');
+  const swiperEl = root.querySelector('#services-slider');
+
+  const nextBtn = root.querySelector('.custom-next');
+  const prevBtn = root.querySelector('.custom-prev');
+
+  new Swiper(swiperEl, {
+    modules: [Navigation, Pagination, Autoplay],
+
+    loop: true,
+
+    slidesPerView: 3,
+
+    breakpoints: {
+      320: {
+        slidesPerView: 1,
+        spaceBetween: 10,
+      },
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 20,
+      },
+      1024: {
+        slidesPerView: 3,
+        spaceBetween: 30,
+      },
+    },
+
+    speed: 200,
+
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+    },
+
+    navigation: {
+      nextEl: nextBtn,
+      prevEl: prevBtn,
+    },
+
+    pagination: {
+      el: root.querySelector('.swiper-pagination'),
+      clickable: true,
+    },
+  });
+</script>

@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "events",
+  "info": {
+    "singularName": "event",
+    "pluralName": "events",
+    "displayName": "event"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "client": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::client.client",
+      "inversedBy": "events"
+    },
+    "event_uri": {
+      "type": "string",
+      "required": true
+    },
+    "invitee_uri": {
+      "type": "string",
+      "required": true
+    },
+    "cancel_url": {
+      "type": "string",
+      "required": true
+    },
+    "reschedule_url": {
+      "type": "string",
+      "required": true
+    },
+    "state": {
+      "type": "enumeration",
+      "required": true,
+      "default": "scheduled",
+      "enum": [
+        "scheduled",
+        "canceled"
+      ]
+    },
+    "start_time": {
+      "type": "datetime",
+      "required": true
+    },
+    "service": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

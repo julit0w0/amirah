@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_promos",
+  "info": {
+    "displayName": "Promo",
+    "icon": "handHeart"
+  },
+  "options": {},
+  "attributes": {
+    "mobileImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "desktopImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

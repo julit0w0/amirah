@@ -1,0 +1,185 @@
+---
+import '../../styles/global.css';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/autoplay';
+import { getProducts } from '../../lib/getProducts';
+
+const products = await getProducts();
+const WA_LINK = "https://api.whatsapp.com/send?phone=5493764848683";
+const BASE_URL = "http://localhost:1337";
+---
+
+
+<section class="py-16 bg-white mashrabiya-pattern overflow-hidden" id="productos">
+    <div class="max-w-7xl mx-auto px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16">
+            <div class="text-center md:text-left mb-8 md:mb-0">
+                <span class="text-secondary font-medium tracking-[0.3em] uppercase text-xs mb-4 block">Experiencia Amirah</span>
+                <h2 class="font-thin text-4xl md:text-4xl text-primary">Nuestros Productos</h2>
+            </div>
+                <a class="text-primary font-bold border-b border-secondary pb-1 hover:text-secondary transition-colors" href="/productos">Ver todos los productos</a>
+        </div>
+
+          <div class="swiper productsSwiper overflow-hidden pb-8 " id="products-slider">
+<div class="swiper-wrapper">
+    <!-- Product Card: Hidratación -->
+     {products.map((product) => {
+      const { title, description, price } = product;
+      const imgUrl = product.images ? `${BASE_URL}${product.images?.[0]?.url}` : '';
+      const productUrl = `/productos/${product.slug}`
+      return(
+        <a href={productUrl}>
+          <article class="swiper-slide group relative">
+          
+          <div class="aspect-[5/4] bg-surface-container-low  overflow-hidden relative mb-6">
+            <img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-700" src={imgUrl} alt={title} />
+          </div>
+          <div class="pl-4 border-l border-secondary/20">
+            <h3 class="font-headline text-2xl text-on-surface mb-2">{title}</h3>
+            <p class="text-on-surface-variant text-sm font-light mb-4 leading-relaxed">{description}</p>
+            <div class="flex justify-between items-center">
+              <span class="font-medium text-lg text-primary">${price}</span>
+              <a href={`${WA_LINK}&text=Hola!%20Estoy%20interesado%20en%20el%20producto:%20${encodeURIComponent(title)}`} class="flex items-center gap-2 text-secondary font-semibold text-sm hover:translate-x-1 transition-transform">
+                Consultar<span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        </a>
+        
+      )
+     })}
+    <!--
+    <article class="swiper-slide group relative">
+    <div class="aspect-[5/4] bg-surface-container-low  overflow-hidden relative mb-6">
+    <img class="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx-uOX1nKf_8ArzMlQ3jjAGjtW1HuvnQ8DdJ7zewOcEqY8Y5083PeDWF3K5GMiMtnx9sP7O7XfNF5CrLrYj8JWl0ghzP4rKiytZdEu22h4x49Rrczuk00uDlsovg-NMBLcowId3xYvB6pGETaolLZ_TtQKmR5F0CYKGgg7hdMp9GVXPwAWn5HRMtHySUfYLSv1GSsBJKx1AZ7bva1l6c5MjgKekQMyn_W6M1KXepd_hYfrnJs9ZgiD9th23ff9QtqHnQKrNwazZw"/>
+    </div>
+    <div class="pl-4 border-l border-secondary/20">
+    <h3 class="font-headline text-2xl text-on-surface mb-2">Velvet Cleansing Milk</h3>
+    <p class="text-on-surface-variant text-sm font-light mb-4 leading-relaxed">Una emulsión sedosa que purifica profundamente respetando la barrera cutánea.</p>
+    <div class="flex justify-between items-center">
+    <span class="font-medium text-lg text-primary">€45.00</span>
+    <button class="flex items-center gap-2 text-secondary font-semibold text-sm hover:translate-x-1 transition-transform">
+                                    AÑADIR <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </button>
+    </div>
+    </div>
+    </article>
+   
+    <article class="swiper-slide group relative">
+    <div class="aspect-[5/4] bg-surface-container-low  overflow-hidden relative mb-6">
+    <img class="w-full h-full object-cover grayscale-[10%] group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWzS0S8qmTjy_X-BO5EDl44JRwYtcya5gLUl5BHoOT9X-Hnt3xvXxdBvWrgrDYsMME0pclPutA0ha_z5XCNwUXfayKS_OYPB6rd18dCaG1TCrJG9FVatEFjqp_vtGqSdVkWE6GNCkyvsvLQSyMwv_NOZE7Hi3t4Hm_-IAqWsNnx-I3ibw8hpin5_y5jhcAFbja0fCA1WNQjJ8Q4o966wO_ZLVKrixh_VEKOtz_ZD2OIuok73cMF7nSUbPc_erex2VpTetFGQSDYA"/>
+    </div>
+    <div class="pl-4 border-l border-secondary/20">
+    <h3 class="font-headline text-2xl text-on-surface mb-2">Oasis Hyaluronic Acid</h3>
+    <p class="text-on-surface-variant text-sm font-light mb-4 leading-relaxed">Triple peso molecular para una hidratación profunda y efecto repulpante inmediato.</p>
+    <div class="flex justify-between items-center">
+    <span class="font-medium text-lg text-primary">€68.00</span>
+    <button class="flex items-center gap-2 text-secondary font-semibold text-sm hover:translate-x-1 transition-transform">
+                                    AÑADIR <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </button>
+    </div>
+    </div>
+    </article>
+    
+    <article class="swiper-slide group relative">
+    <div class="aspect-[5/4] bg-surface-container-low  overflow-hidden relative mb-6">
+    <img class="w-full h-full object-cover grayscale-[15%] group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8SXwbgrp_Ud0bXh25cIE_9l6LkcL_kB2WSpVGtcA4OvmVc8M2dUJbdD8N0XjfSBt-Zl2PiFVZn1ZSNixcyENIogrPGUfVGDU1v0YEz9mfkwOYQVewou-q7BnLMjqBtGqyCB8D_4mDrIbx-RzS_pkYt-YHn1bNhYWq3Q86_u-ZqIki2lEY5NyOzVJguMAMQymrCDsMKBw3t77IecQgZGJSwNP6tYGLQ_29qyXeM91NGHLWyhyZh_xEYVQJUWzUJpgK7YYAeE9RDg"/>
+    </div>
+    <div class="pl-4 border-l border-secondary/20">
+    <h3 class="font-headline text-2xl text-on-surface mb-2">Eternal Retinol Night</h3>
+    <p class="text-on-surface-variant text-sm font-light mb-4 leading-relaxed">Complejo regenerador nocturno que suaviza líneas finas y unifica el tono facial.</p>
+    <div class="flex justify-between items-center">
+    <span class="font-medium text-lg text-primary">€92.00</span>
+    <button class="flex items-center gap-2 text-secondary font-semibold text-sm hover:translate-x-1 transition-transform">
+                                    AÑADIR <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </button>
+    </div>
+    </div>
+    </article>
+    
+    <article class="swiper-slide group relative">
+    <div class="aspect-[5/4] bg-surface-container-low  overflow-hidden relative mb-6">
+    <img class="w-full h-full object-cover grayscale-[15%] group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8SXwbgrp_Ud0bXh25cIE_9l6LkcL_kB2WSpVGtcA4OvmVc8M2dUJbdD8N0XjfSBt-Zl2PiFVZn1ZSNixcyENIogrPGUfVGDU1v0YEz9mfkwOYQVewou-q7BnLMjqBtGqyCB8D_4mDrIbx-RzS_pkYt-YHn1bNhYWq3Q86_u-ZqIki2lEY5NyOzVJguMAMQymrCDsMKBw3t77IecQgZGJSwNP6tYGLQ_29qyXeM91NGHLWyhyZh_xEYVQJUWzUJpgK7YYAeE9RDg"/>
+    </div>
+    <div class="pl-4 border-l border-secondary/20">
+    <h3 class="font-headline text-2xl text-on-surface mb-2">Eternal Retinol Night</h3>
+    <p class="text-on-surface-variant text-sm font-light mb-4 leading-relaxed">Complejo regenerador nocturno que suaviza líneas finas y unifica el tono facial.</p>
+    <div class="flex justify-between items-center">
+    <span class="font-medium text-lg text-primary">€92.00</span>
+    <button class="flex items-center gap-2 text-secondary font-semibold text-sm hover:translate-x-1 transition-transform">
+                                    AÑADIR <span class="material-symbols-outlined text-sm">arrow_forward</span>
+    </button>
+    </div>
+    </div>
+    </article>
+
+      -->
+</div>  
+<div class="pt-12">
+    <div class="flex gap-4 justify-center">
+                    <button class="w-12 h-12 flex items-center custom-prev  justify-center  text-primary hover:bg-primary hover:text-white transition-all">
+                    <span class="material-symbols-outlined ">west</span>
+                    </button>
+                    <button class="w-12 h-12 flex items-center custom-next  justify-center text-primary hover:bg-primary hover:text-white transition-all" >
+                    <span class="material-symbols-outlined">east</span>
+                    </button>
+    </div>
+</div>   
+</div>
+
+
+</div>
+</section>
+
+<script>
+  import Swiper from "swiper";
+  import { Navigation, Pagination, Autoplay } from "swiper/modules";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.querySelector("#products-slider");
+
+    const nextBtn = root.parentElement.querySelector(".custom-next");
+    const prevBtn = root.parentElement.querySelector(".custom-prev");
+
+    new Swiper(root, {
+      modules: [Navigation, Pagination, Autoplay],
+
+      loop: true,
+
+      slidesPerView: 3,
+      spaceBetween: 30,
+
+      breakpoints: {
+        320: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+      },
+
+      speed: 200,
+
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+
+      navigation: {
+        nextEl: nextBtn,
+        prevEl: prevBtn,
+      },
+
+      
+    });
+  });
+</script>

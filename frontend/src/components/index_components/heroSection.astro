@@ -1,0 +1,14 @@
+---
+import '../../styles/global.css';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import HeroSwiper from '../index_components/HeroSwiper.astro';
+import {getPromos} from '../../lib/fetchPromos.js';
+
+const promos = await getPromos();
+---
+<section class="w-full h-screen relative overflow-hidden">
+  <div class="w-full h-full pt-[88px] md:pt-[88px]">
+    <HeroSwiper promos={promos}/>
+  </div>
+</section>

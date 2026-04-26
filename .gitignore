@@ -1,0 +1,112 @@
+# ===========================================
+# .gitignore del monorepo Amirah
+# Cubre casos generales. Cada subcarpeta puede
+# tener su propio .gitignore con reglas específicas.
+# ===========================================
+
+# ---- Dependencias ----
+**/node_modules/
+**/.pnp
+**/.pnp.js
+**/.yarn/install-state.gz
+
+# ---- Variables de entorno (CRÍTICO: nunca comitear) ----
+**/.env
+**/.env.local
+**/.env.*.local
+**/.env.development
+**/.env.production
+# Sí dejamos en el repo los .env.example
+!**/.env.example
+
+# ---- Builds y outputs ----
+**/dist/
+**/build/
+**/.next/
+**/out/
+**/.astro/
+**/.cache/
+**/.tmp/
+**/.turbo/
+# Astro: la carpeta _astro/ es output de build, normalmente vive dentro de dist/
+# pero a veces queda suelta. Ignoramos siempre.
+**/_astro/
+_astro/
+
+# ---- Strapi específico ----
+backend/.cache/
+backend/build/
+backend/dist/
+backend/.tmp/
+backend/exports/
+backend/.strapi-updater.json
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+
+# ---- Logs ----
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/lerna-debug.log*
+
+# ---- Coverage / testing ----
+**/coverage/
+**/.nyc_output/
+
+# ---- Editores ----
+# VS Code: dejamos pasar settings.json compartidos pero ignoramos preferencias personales
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+# IntelliJ / WebStorm
+.idea/
+*.iml
+# Sublime
+*.sublime-project
+*.sublime-workspace
+# Vim
+*.swp
+*.swo
+*~
+
+# ---- Sistema operativo ----
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ---- TypeScript ----
+**/*.tsbuildinfo
+
+# ---- Misc ----
+.eslintcache
+.stylelintcache
+*.tgz
+.npm
+
+# ---- Herramientas de IA / asistentes ----
+# Anthropic Claude Code (config local del usuario, NO el CLAUDE.md del proyecto)
+.claude/
+# Cursor / otros asistentes con caches locales
+.cursor/
+
+# ---- Carpetas temporales del proyecto ----
+scratch/
+sandbox/
+tmp/

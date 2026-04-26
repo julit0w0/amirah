@@ -1,0 +1,16 @@
+---
+import '../styles/global.css';
+import DesktopMenu from './desktopMenu.astro';
+import MobileMenu from './mobileMenu.astro';
+
+---
+
+<!-- MOBILE -->
+  <div class="lg:hidden">
+    <MobileMenu />
+  </div>
+
+  <!-- DESKTOP -->
+  <div class="hidden lg:block">
+    <DesktopMenu />
+  </div>
